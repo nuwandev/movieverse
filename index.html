@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MovieVerse — Discover cinema. Browse trending, top rated, and upcoming films."
+    />
+    <title>MovieVerse — Discover Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="/" class="navbar__logo">Movie<em>Verse</em></a>
+      <ul class="navbar__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/movies.html">Movies</a></li>
+        <li><a href="/search.html">Search</a></li>
+      </ul>
+      <div class="navbar__right">
+        <a href="/search.html" class="navbar__search-icon" aria-label="Search">
+          <svg
+            viewBox="0 0 24 24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="navbar__drawer" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="/movies.html">Movies</a>
+      <a href="/search.html">Search</a>
+    </div>
+
+    <section class="hero" aria-label="Featured movie">
+      <div class="hero__bg hero__bg--prev"></div>
+      <div class="hero__bg hero__bg--next"></div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">Now Trending</p>
+        <h1 class="hero__title" id="heroTitle">Loading…</h1>
+        <p class="hero__overview" id="heroOverview"></p>
+        <div class="hero__meta" id="heroMeta"></div>
+        <div class="hero__actions">
+          <a href="#" class="btn btn--primary" id="heroCta">View Details</a>
+          <a href="/movies.html" class="btn btn--ghost">Browse All</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <polyline points="19 12 12 19 5 12" />
+        </svg>
+        Scroll
+      </div>
+
+      <div
+        class="hero__indicators"
+        role="tablist"
+        aria-label="Hero slides"
+      ></div>
+    </section>
+
+    <main>
+      <div class="container">
+        <section class="section" aria-labelledby="trendingHeading">
+          <div class="section__header" data-reveal>
+            <h2 class="section__title" id="trendingHeading">
+              Trending <span>This Week</span>
+            </h2>
+            <a href="/movies.html?category=trending" class="section__link"
+              >See all →</a
+            >
+          </div>
+          <div class="grid" id="trendingGrid"></div>
+        </section>
+
+        <section class="section" aria-labelledby="topRatedHeading">
+          <div class="section__header" data-reveal>
+            <h2 class="section__title" id="topRatedHeading">
+              Top <span>Rated</span>
+            </h2>
+            <a href="/movies.html?category=top_rated" class="section__link"
+              >See all →</a
+            >
+          </div>
+          <div class="grid" id="topRatedGrid"></div>
+        </section>
+
+        <section class="section" aria-labelledby="upcomingHeading">
+          <div class="section__header" data-reveal>
+            <h2 class="section__title" id="upcomingHeading">
+              Coming <span>Soon</span>
+            </h2>
+            <a href="/movies.html?category=upcoming" class="section__link"
+              >See all →</a
+            >
+          </div>
+          <div class="grid" id="upcomingGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__inner">
+          <a href="/" class="navbar__logo">Movie<em>Verse</em></a>
+          <p class="footer__copy">
+            Data by
+            <a href="https://www.themoviedb.org/" target="_blank" rel="noopener"
+              >TMDB</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/index.ts"></script>
+  </body>
+</html>
